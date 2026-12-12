@@ -695,6 +695,8 @@
     .copy-btn.copied { color: var(--accent); border-color: rgba(0, 229, 160, 0.45); }
 
     /* Script viewer */
+    .card-note { display: block; margin-top: 0.6rem; }
+
     .script-viewer { display: none; margin-top: 1.3rem; position: relative; z-index: 2; min-width: 0; max-width: 100%; }
     .script-viewer.open { display: block; animation: viewerIn 0.28s var(--ease) both; }
 
@@ -1348,7 +1350,8 @@ if (<span class="ps-var">$currentTotal</span> -eq <span class="ps-var">$results<
         <div class="card-tag">PowerShell</div>
         <div class="card-title">Restore-Missing-Addin</div>
         <div class="card-desc">
-          Restore a default add-in that is missing or was deleted by mistake in Outlook on the web or New Outlook. Export the add-in manifest from a mailbox where it still works, then register it in the affected mailbox. Note: It might take up to 72 hours for the add-in to replicate and show up.
+          Restore a default add-in that is missing or was deleted by mistake in Outlook on the web or New Outlook. Export the add-in manifest from a mailbox where it still works, then register it in the affected mailbox.
+          <span class="card-note">Note: It might take up to 72 hours for the add-in to replicate and show up.</span>
         </div>
         <div class="card-meta">
           <div class="card-lang">
