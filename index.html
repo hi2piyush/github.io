@@ -1329,6 +1329,37 @@ if (<span class="ps-var">$currentTotal</span> -eq <span class="ps-var">$results<
         </div>
       </div>
 
+      <!-- Script Card 4 -->
+      <div class="script-card">
+        <div class="card-tag">PowerShell</div>
+        <div class="card-title">Restore-Missing-Addin</div>
+        <div class="card-desc">
+          Restore a default add-in that is missing or was deleted by mistake in Outlook on the web or New Outlook. Export the add-in manifest from a mailbox where it still works, then register it in the affected mailbox.
+        </div>
+        <div class="card-meta">
+          <div class="card-lang">
+            <div class="lang-dot powershell"></div>
+            PowerShell
+          </div>
+          <button class="script-toggle" type="button" aria-expanded="false" onclick="toggleScript(this)">
+            <span class="toggle-icon" aria-hidden="true">&#9654;</span>
+            <span class="toggle-label">View Script</span>
+          </button>
+        </div>
+        <div class="script-viewer">
+          <div class="script-viewer-bar">
+            <span class="script-viewer-filename">Restore-Missing-Addin.ps1</span>
+            <button class="copy-btn" type="button" onclick="copyScript(this, 'code-4')">Copy</button>
+          </div>
+          <pre><code id="code-4"><span class="ps-comment">#Export Manifest Xml from Working Mailbox</span>
+<span class="ps-var">$app</span> = <span class="ps-cmdlet">Get-App</span> -Mailbox <span class="ps-string">"Working Mailbox"</span> -Identity <span class="ps-string">"AppID of Missing Add-in"</span>
+<span class="ps-var">$app</span>.ManifestXml | <span class="ps-cmdlet">Out-File</span> <span class="ps-string">"C:\temp\Manifest.xml"</span> -Encoding utf8
+
+<span class="ps-comment">#Register App in Non-Working Mailbox</span>
+<span class="ps-cmdlet">New-App</span> -Mailbox <span class="ps-string">"Non-Working Mailbox"</span> -FileData ([System.IO.File]::ReadAllBytes(<span class="ps-string">"C:\temp\Manifest.xml"</span>)) -AllowReadWriteMailbox</code></pre>
+        </div>
+      </div>
+
       <!-- Placeholder card -->
       <div class="script-card script-card--ghost">
         <div class="card-tag card-tag--ghost">Coming Soon</div>
